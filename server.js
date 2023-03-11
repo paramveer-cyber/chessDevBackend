@@ -2,6 +2,7 @@ const server = require("socket.io")(process.env.PORT || 8000);
 const users = {};
 let prev_move = "";
 const players = {};
+console.log("hi")
 
 server.on("connection", (socket) => {
   socket.on("join", (data) => {
