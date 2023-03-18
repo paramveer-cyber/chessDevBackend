@@ -62,6 +62,7 @@ server.on('connection', socket=>{
         }
         else{
         }
+      socket.broadcast.emit("turn", prev_move)
     });
     
 })
