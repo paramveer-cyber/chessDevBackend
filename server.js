@@ -1,7 +1,7 @@
 const server = require('socket.io')(process.env.PORT || 8000);
 const users = {}
 let prev_move = ""
-const players = {};
+const players = {}
 
 
 server.on('connection', socket=>{
