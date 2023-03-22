@@ -56,6 +56,8 @@ server.on("connection", (socket) => {
         }
     });
     socket.on("move", (move = Array) => {
+        // console.log((prev_move === "" || prev_move === "black") && users[socket.id].colour === "white")
+        // console.log((prev_move === "white") &&users[socket.id].colour === "black")
         if ((prev_move === "" || prev_move === "black") && users[socket.id].colour === "white") {
             socket.emit("received-move", move);
             socket.broadcast.emit("received-move", move);
