@@ -43,7 +43,7 @@ server.on("connection", (socket) => {
     socket.on("tell-color", () => {
         try {
             socket.emit("listen-color", users[socket.id].colour);
-        } catch { }
+        } catch {console.log("error occured") }
     });
     socket.on("disconnect", () => {
         for (let gameId in players) {
@@ -56,14 +56,17 @@ server.on("connection", (socket) => {
         }
     });
     socket.on("move", (move = Array) => {
+            console.log(users[socket.id].colour)
+      
         if ((prev_move === "" || prev_move === "black") && users[socket.id].colour === "white") {
             socket.emit("received-move", move);
             socket.broadcast.emit("received-move", move);
             prev_move = "white";
-        } else if ((prev_move === "white") &&users[socket.id].colour === "black") {
+        } else if ((prev_move === "white") && users[socket.id].colour === "black") {
             socket.emit("received-move", move);
             socket.broadcast.emit("received-move", move);
             prev_move = "black";
+            console.log(prev_move)
         }
     });
 });
