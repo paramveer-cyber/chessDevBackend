@@ -60,10 +60,14 @@ server.on("connection", (socket) => {
             socket.emit("received-move", move);
             socket.broadcast.emit("received-move", move);
             prev_move = "white";
+            socket.emit("turn", prev_move);
+            socket.broadcast.emit("turn", prev_move);
         } else if ((prev_move === "white") &&users[socket.id].colour === "black") {
             socket.emit("received-move", move);
             socket.broadcast.emit("received-move", move);
             prev_move = "black";
+            socket.emit("turn", prev_move);
+            socket.broadcast.emit("turn", prev_move);
         }
     });
     socket.on("draw-offer", ()=>{
