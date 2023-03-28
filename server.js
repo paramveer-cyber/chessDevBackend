@@ -1,7 +1,7 @@
 const server = require("socket.io")(process.env.PORT || 8000);
 const users = {};
 const players = {};
-let prev_move = '';
+let prev_move = "";
 
 server.on("connection", (socket) => {
     socket.on("join", (data) => {
@@ -20,7 +20,7 @@ server.on("connection", (socket) => {
                     users[Object.keys(players[gameId]).toString()].name
                 );
                 socket.emit("alert", [true, "Opponent joined"])
-                socket.broadcast.emit("alert", [true, "Opponent joined"])
+                socket.broadcast.emit("alert", [true, "Opponent joined", false])
             }
             if (!players[gameId]) {
                 players[gameId] = {};
@@ -50,26 +50,27 @@ server.on("connection", (socket) => {
             if (socket.id in players[gameId]) {
                 delete players[gameId][socket.id];
                 socket.broadcast.emit("user-disconnect", users[socket.id]);
-                socket.broadcast.emit("alert", [true, "Opponent left"]);
+                socket.broadcast.emit("alert", [true, "Opponent left", false]);
                 break;
             }
         }
     });
     socket.on("move", (move = Array) => {
-        // console.log((prev_move === "" || prev_move === "black") && users[socket.id].colour === "white")
-        // console.log((prev_move === "white") &&users[socket.id].colour === "black")
         if ((prev_move === "" || prev_move === "black") && users[socket.id].colour === "white") {
             socket.emit("received-move", move);
             socket.broadcast.emit("received-move", move);
             prev_move = "white";
-            socket.emit("turn", prev_move);
-            socket.broadcast.emit("turn", prev_move);
         } else if ((prev_move === "white") &&users[socket.id].colour === "black") {
             socket.emit("received-move", move);
             socket.broadcast.emit("received-move", move);
             prev_move = "black";
-            socket.emit("turn", prev_move);
-            socket.broadcast.emit("turn", prev_move);
         }
     });
+    socket.on("draw-offer", ()=>{
+        socket.broadcast.emit("draw-offered", [true, "Draw Offered. Do you accept?", true])
+    })
+    socket.on("draw-accepted", ()=>{
+        socket.emit("draw-by-agreement")
+        socket.broadcast.emit("draw-by-agreement")
+    })
 });
