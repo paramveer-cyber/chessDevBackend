@@ -43,7 +43,7 @@ server.on("connection", (socket) => {
     socket.on("tell-color", () => {
         try {
             socket.emit("listen-color", users[socket.id].colour);
-        } catch { console.log("error")}
+        } catch {}
     });
     socket.on("disconnect", () => {
         for (let gameId in players) {
