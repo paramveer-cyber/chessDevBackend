@@ -43,7 +43,7 @@ server.on("connection", (socket) => {
     socket.on("tell-color", () => {
         try {
             socket.emit("listen-color", users[socket.id].colour);
-        } catch {}
+        } catch { }
     });
     socket.on("disconnect", () => {
         for (let gameId in players) {
@@ -59,15 +59,15 @@ server.on("connection", (socket) => {
         if ((prev_move === "" || prev_move === "black") && users[socket.id].colour === "white") {
             socket.emit("received-move", move);
             socket.broadcast.emit("received-move", move);
-            prev_move = "white";
             socket.emit("turn", prev_move);
             socket.broadcast.emit("turn", prev_move);
+            prev_move = "white";
         } else if ((prev_move === "white") &&users[socket.id].colour === "black") {
             socket.emit("received-move", move);
             socket.broadcast.emit("received-move", move);
-            prev_move = "black";
             socket.emit("turn", prev_move);
             socket.broadcast.emit("turn", prev_move);
+            prev_move = "black";
         }
     });
     socket.on("draw-offer", ()=>{
