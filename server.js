@@ -1,5 +1,5 @@
 const server = require("socket.io")(process.env.PORT || 8000);
-const users = {};
+const users = {}
 const players = {};
 let prev_move = "";
 
