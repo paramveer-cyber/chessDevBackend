@@ -56,6 +56,7 @@ server.on("connection", (socket) => {
         }
     });
     socket.on("move", (move = Array) => {
+      console.log("received move")
         if ((prev_move === "" || prev_move === "black") && users[socket.id].colour === "white") {
             socket.emit("received-move", move);
             socket.broadcast.emit("received-move", move);
@@ -69,6 +70,9 @@ server.on("connection", (socket) => {
             socket.broadcast.emit("turn", prev_move);
             prev_move = "black";
         }
+      else {
+        console.log("not considered a valid move", prev_move, users[socket.id].colour)
+      }
     });
     socket.on("draw-offer", ()=>{
         socket.broadcast.emit("draw-offered", [true, "Draw Offered. Do you accept?", true])
