@@ -80,7 +80,6 @@ server.on("connection", (socket) => {
         socket.broadcast.emit("draw-by-agreement")
     })
     socket.on("send_button_pressed", (msg)=>{
-        socket.broadcast.emit("got_a_message", msg)
-        console.log("EMIT")
+        socket.broadcast.emit("got_a_message", [msg, chat_users[socket.id]])
     })
 });
