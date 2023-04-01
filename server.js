@@ -1,6 +1,7 @@
 const server = require("socket.io")(process.env.PORT || 8000);
 const users = {};
 const players = {};
+const chat_users = {}
 let prev_move = "";
 
 server.on("connection", (socket) => {
@@ -8,6 +9,7 @@ server.on("connection", (socket) => {
         try {
             let name_ = data[0];
             let gameId = data[1];
+            chat_users[socket.id] = name_
             socket.broadcast.emit("user-joined", name_);
             if (players[gameId] && Object.keys(players[gameId]).length >= 2) {
                 socket.emit("game-full");
@@ -77,11 +79,8 @@ server.on("connection", (socket) => {
         socket.emit("draw-by-agreement")
         socket.broadcast.emit("draw-by-agreement")
     })
-    socket.on("send-msg", msg => {
-        let name = users[socket.id].name;
-        console.log(`${name}: ${msg}`)
-        socket.broadcast.emit("recieve_msg", [name, msg]);
-        // socket.broadcast.emit("recieve-msg", name, msg);
-        console.log("Emitted")
-      });
+    socket.on("send_button_pressed", (msg)=>{
+        socket.broadcast.emit("got_a_message", msg)
+        console.log("EMIT")
+    })
 });
